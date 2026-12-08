@@ -187,13 +187,13 @@ python scripts/validate.py .
 
 ### 4.8 项目不能"升级"
 
-skill 升级后本项目**不会**自动获得新版 templates / scripts / CLAUDE.md。
+skill 升级后本项目**不会**自动获得新版 templates / scripts / 项目工作说明文件（AGENTS.md / CLAUDE.md）。
 - 想用新版模板 / 脚本：从原 skill 的 `resources/scaffold/` 手动拷贝替换。
-- 想用新版 CLAUDE.md 模板：手改本文件，或参考新 skill 版本对照修改。
+- 想用新版项目工作说明模板：手改 AGENTS.md / CLAUDE.md，或参考新 skill 版本对照修改。
 - 想"完全重来"：**新建一个项目**（不同的 `<项目名>`），不要在老项目上重跑 init_project.py。
 
 ## 5. 常见陷阱
 
 - `pages/` 里删了文件但 `nav.json` 没同步 → `python scripts/validate.py .` 会报错（也用它兜底检查整体一致性）
-- 手动删了 `nav.json` 或 `CLAUDE.md` 后跑 init → 会**绕过检测**当作新项目，整个 scaffold 覆盖进来；**不要**手动删这两个文件
+- 手动删了 `nav.json` 或项目工作说明文件后跑 init → 会**绕过检测**当作新项目，整个 scaffold 覆盖进来；**不要**手动删这些文件
 - 想直接双击 `pages/<id>.html` 单独打开 → `ElMessage` / `ElMessageBox` 可用，`gotoNode(...)` 会退到 fallback（无父 viewer）

@@ -130,9 +130,23 @@ b-req-change ─修改文档─> b-brd-builder / b-fcl-builder / b-prd-builder
 - `b-test-report-builder` 必须基于实际开发系统/程序执行；原型只作为预期结果和交互参考，不能直接当作测试对象。
 - `b-proto-review` 和 `b-proto-sync` 处理原型质量，不代表实际开发系统已经通过验收。
 
-## 使用方式
+## 使用方式与平台兼容
 
-将需要的 skill 目录复制到你的 Codex skills 目录，或按你使用的 Agent 平台说明安装。每个 skill 的入口为目录内的 `SKILL.md`。
+每个 skill 的入口都是目录内的 `SKILL.md`。将对应目录放到宿主平台的 skills 目录即可；不同平台的目录位置和安装命令不同。
+
+| 平台 | 兼容方式 | 说明 |
+|---|---|---|
+| Codex | 原生支持 | 按 Codex skills 目录安装 |
+| Claude Code / Claude Agent Skills | 基本兼容 | 放入对应 skills 目录；子代理和搜索工具名称可能不同 |
+| 其他支持 `SKILL.md` 的 Agent 平台 | 可用 | 需要文件读取能力；子代理为可选增强 |
+| 不支持 skills 的平台 | 提示词模式 | 可将 `SKILL.md` 作为提示词使用，脚本和子代理需手动执行 |
+
+平台兼容约定：
+
+- **子代理不是硬依赖**：支持子代理时优先并行/独立审查；不支持时由主 Agent 按同一检查清单串行执行，并标注“主代理降级复核”。
+- **搜索工具按平台选择**：`b-competitive-analysis` 使用宿主平台可用的网页搜索和网页读取能力。
+- **脚本需要运行环境**：`b-test-report-builder` 依赖 Python、openpyxl、Pillow、python-docx 等；缺少依赖时只能生成文本模板，不能完整生成 Excel/Word。
+- **项目说明文件双兼容**：`b-proto-gen` 生成的脚手架同时提供 `AGENTS.md` 和 `CLAUDE.md`，Codex / Claude 可按各自约定读取。
 
 ## 依赖说明
 
