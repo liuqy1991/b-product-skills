@@ -22,40 +22,38 @@
 
 ## Skill 总蓝图
 
-```mermaid
-flowchart TD
-    A[b-brd-builder<br/>业务需求 BRD]
-    B[b-fcl-builder<br/>功能清单]
-    C[b-prd-builder<br/>功能需求 PRD]
-    D[b-atc-builder<br/>AC/测试]
-    L[b-liteprd-builder<br/>轻量需求]
-    P[b-proto-gen<br/>原型生成]
-    R[b-proto-review<br/>原型审查]
-    S[b-proto-sync<br/>原型局部调整]
-    DEV[实际开发系统/程序]
-    T[b-test-report-builder<br/>测试执行/验收报告]
-    DC[b-doc-change<br/>变更入口]
-    RC[b-req-change<br/>变更执行]
-    RR[b-req-review<br/>交付期审查]
-    CA[b-competitive-analysis<br/>竞品分析]
+```text
+【可选需求输入】
 
-    CA -.->|市场/竞品输入| A
-    CA -.->|功能对标| B
-    CA -.->|产品定位| C
-    A --> B --> C --> D
-    C --> P
-    L --> P
-    D -.->|验收走查| R
-    P --> R
-    R -->|需要调整| S
-    R -->|通过| DEV
-    S -->|同步完成| DEV
-    DEV -->|测试对象| T
-    D -->|测试依据| T
-    RR -->|发现问题| DC
-    DC --> RC
-    RC -->|重新审查| RR
-    RC --> C
+b-competitive-analysis ──┬─> b-brd-builder（市场/业务背景）
+                         ├─> b-fcl-builder（功能对标）
+                         └─> b-prd-builder（产品定位/功能决策）
+
+【中大型项目需求主线】
+
+b-brd-builder ─> b-fcl-builder ─> b-prd-builder ─> b-atc-builder
+                                                   │
+                                                   ├─> b-proto-gen ─> b-proto-review ─> b-proto-sync
+                                                   │                                      │
+                                                   │                                      ▼
+                                                   │                            实际开发系统/程序
+                                                   │                                      │
+                                                   └────────────> b-test-report-builder <─┘
+
+【小型项目 / 功能优化轻量线】
+
+b-liteprd-builder ─> b-proto-gen ─> b-proto-review ─> b-proto-sync
+                  ─> 实际开发系统/程序 ─> b-test-report-builder
+
+【变更与审查】
+
+b-req-review ─发现问题─> b-doc-change ─> b-req-change ─> b-req-review
+b-req-change ─修改文档─> b-brd-builder / b-fcl-builder / b-prd-builder
+
+【关键说明】
+
+- b-atc-builder 产出的 AC/测试，是 b-proto-review 的验收走查依据，也是 b-test-report-builder 的测试依据。
+- 原型不是测试执行对象；实际开发系统/程序才是 b-test-report-builder 的测试对象。
 ```
 
 这张图表达的是“推荐流向”，不是强制流水线。简单需求可以跳过 `b-brd-builder` / `b-fcl-builder` / `b-prd-builder` 的重流程，直接走 `b-liteprd-builder`。
