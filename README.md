@@ -22,6 +22,10 @@
 
 ## Skill 总蓝图
 
+![B 端 Skill 总蓝图](./docs/skill-blueprint.svg)
+
+下面是便于搜索和复制的文字版：
+
 ```text
 【可选需求输入】
 
