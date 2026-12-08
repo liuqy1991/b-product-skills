@@ -71,17 +71,22 @@
 建议按顺序使用：
 
 ```text
-b-brd-builder → b-fcl-builder → b-prd-builder → b-atc-builder → b-proto-gen → b-proto-review → b-proto-sync → b-test-report-builder
+b-brd-builder → b-fcl-builder → b-prd-builder → b-atc-builder
+→ b-proto-gen → b-proto-review → b-proto-sync
+→ 实际开发系统/程序 → b-test-report-builder
 ```
 
 先用 `b-brd-builder` 把业务讲清楚，再用 `b-fcl-builder` 拆功能清单，接着用 `b-prd-builder` 写详细 PRD。规则复杂或需要验收把关的功能，使用 `b-atc-builder` 生成 AC/测试；然后进入原型生成、审查和局部同步，原型确认后进入实际开发，待实际系统可运行后再用 `b-test-report-builder` 执行功能测试并出报告。
+
+其中，`b-atc-builder` 产出的 AC/测试既是 `b-proto-review` 的验收走查依据，也是 `b-test-report-builder` 的测试依据。
 
 ### 2. 小型新项目或原系统小功能优化
 
 不要走重流程，直接使用：
 
 ```text
-b-liteprd-builder → b-proto-gen → b-proto-review → b-proto-sync → b-test-report-builder
+b-liteprd-builder → b-proto-gen → b-proto-review → b-proto-sync
+→ 实际开发系统/程序 → b-test-report-builder
 ```
 
 `b-liteprd-builder` 会通过引导式沟通直接产出一份轻量功能需求文档，再按需生成原型；原型确认并完成实际开发后，再使用 `b-test-report-builder` 执行功能测试。
@@ -89,6 +94,13 @@ b-liteprd-builder → b-proto-gen → b-proto-review → b-proto-sync → b-test
 ### 3. 需求文档已经存在，需要修改
 
 先使用 `b-doc-change` 判断从哪一步开始，再进入 `b-req-change` 执行修改。不要直接默认三份文档都要改。
+
+```text
+b-req-review ─发现问题─> b-doc-change ─> b-req-change ─> b-req-review
+b-req-change ─修改文档─> b-brd-builder / b-fcl-builder / b-prd-builder
+```
+
+修改完成后回到 `b-req-review` 复查；影响原型或测试时，再继续下游流程。
 
 ### 4. 交付前做需求文档审查
 
@@ -111,6 +123,12 @@ b-liteprd-builder → b-proto-gen → b-proto-review → b-proto-sync → b-test
 - 新产品/新系统立项：`b-competitive-analysis → b-brd-builder → b-fcl-builder → b-prd-builder`
 - 原系统功能优化：`b-competitive-analysis → b-liteprd-builder`
 - 已有 BRD/功能清单，只做功能对标：`b-competitive-analysis → b-fcl-builder` 或 `b-competitive-analysis → b-prd-builder`
+
+### 8. 跨场景的执行边界
+
+- `b-atc-builder` 负责产出 AC/测试，不执行实际功能测试。
+- `b-test-report-builder` 必须基于实际开发系统/程序执行；原型只作为预期结果和交互参考，不能直接当作测试对象。
+- `b-proto-review` 和 `b-proto-sync` 处理原型质量，不代表实际开发系统已经通过验收。
 
 ## 使用方式
 
