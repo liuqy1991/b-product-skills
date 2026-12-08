@@ -1,0 +1,46 @@
+{
+  "portals": [
+    {
+      "name": "内部业务端",
+      "url": "https://example.test/app",
+      "login_method": "账号密码 / SSO",
+      "roles": [
+        "内部用户",
+        "业务专员",
+        "管理员"
+      ]
+    },
+    {
+      "name": "外部合作方门户",
+      "url": "https://example.test/partner",
+      "login_method": "外部身份免登",
+      "roles": [
+        "外部合作方用户"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "page": "登录",
+      "route": "/",
+      "features": [
+        "账号登录与退出"
+      ]
+    },
+    {
+      "page": "示例数据管理",
+      "route": "/app/example",
+      "features": [
+        "创建、编辑与删除",
+        "Excel批量导入"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "page": "运维页面",
+      "entry": "/app/admin",
+      "reason": "不属于本期业务UAT范围"
+    }
+  ]
+}

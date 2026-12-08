@@ -1,0 +1,16 @@
+{
+  "reviewed": {
+    "DEMO_01_01_01": {
+      "visual_reviewed": true,
+      "notes": "登录和退出页面可见"
+    },
+    "DEMO_04_02_01": {
+      "visual_reviewed": true,
+      "notes": "弹窗和结果状态可见"
+    },
+    "DEMO_04_03_01": {
+      "visual_reviewed": true,
+      "notes": "阻塞原因可见"
+    }
+  }
+}

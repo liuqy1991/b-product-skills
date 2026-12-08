@@ -1,0 +1,13 @@
+{
+  "DEMO_01_01_01": {
+    "requires_result": true
+  },
+  "DEMO_04_02_01": {
+    "requires_dialog": true,
+    "requires_result": true
+  },
+  "DEMO_04_03_01": {
+    "requires_dialog": true,
+    "requires_result": false
+  }
+}

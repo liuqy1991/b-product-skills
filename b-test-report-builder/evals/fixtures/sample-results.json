@@ -1,0 +1,37 @@
+{
+  "results": [
+    {
+      "test_id": "DEMO_01_01_01",
+      "status": "通过",
+      "actual_result": "登录成功，退出后返回登录页。",
+      "test_time": "2026-12-01 10:00",
+      "test_owner": "tester1",
+      "test_role": "业务UAT",
+      "signoff": "已签核",
+      "result_evidence": "DEMO_01_01_01.png",
+      "evidence": "DEMO_01_01_01.png"
+    },
+    {
+      "test_id": "DEMO_04_02_01",
+      "status": "通过",
+      "actual_result": "使用专用测试数据完成创建、编辑和删除。",
+      "test_time": "2026-12-01 10:10",
+      "test_owner": "tester1",
+      "test_role": "业务UAT",
+      "signoff": "已签核",
+      "process_evidence": "DEMO_04_02_01_dialog.png",
+      "result_evidence": "DEMO_04_02_01_result.png"
+    },
+    {
+      "test_id": "DEMO_04_03_01",
+      "status": "阻塞",
+      "actual_result": "缺少与当前模板一致的有效导入文件。",
+      "test_time": "2026-12-01 10:20",
+      "test_owner": "tester1",
+      "test_role": "业务UAT",
+      "signoff": "未签核",
+      "process_evidence": "DEMO_04_03_01_dialog.png",
+      "evidence": "DEMO_04_03_01.png"
+    }
+  ]
+}

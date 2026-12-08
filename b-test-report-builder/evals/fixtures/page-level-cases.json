@@ -1,0 +1,56 @@
+{
+  "cases": [
+    {
+      "test_id": "DEMO_01_01_01",
+      "portal": "内部业务端",
+      "role": "内部用户",
+      "data_scope": "本人权限范围",
+      "module": "登录与访问控制",
+      "page": "登录（/）",
+      "feature": "账号登录与退出",
+      "expected": "1、正确账号可登录并进入有权限首页。\n2、退出后返回登录页，浏览器后退不能重新进入业务页面。",
+      "recommended_users": "内部用户、管理员",
+      "test_role": "业务UAT",
+      "priority": "高",
+      "route": "/",
+      "status": "待执行",
+      "comments": "覆盖账号密码登录、SSO和退出。",
+      "actual_result": ""
+    },
+    {
+      "test_id": "DEMO_04_02_01",
+      "portal": "内部业务端",
+      "role": "业务专员",
+      "data_scope": "组织A",
+      "module": "示例数据管理",
+      "page": "示例数据管理（/app/example）",
+      "feature": "创建、编辑与删除",
+      "expected": "1、创建和编辑后字段及统计同步更新。\n2、删除前二次确认，结果页不再显示记录。",
+      "recommended_users": "业务专员、管理员",
+      "test_role": "业务UAT",
+      "priority": "高",
+      "route": "/app/example",
+      "status": "待执行",
+      "process_evidence": "DEMO_04_02_01_dialog.png",
+      "result_evidence": "DEMO_04_02_01_result.png",
+      "actual_result": ""
+    },
+    {
+      "test_id": "DEMO_04_03_01",
+      "portal": "内部业务端",
+      "role": "业务专员",
+      "data_scope": "组织A",
+      "module": "示例数据管理",
+      "page": "示例数据管理（/app/example）",
+      "feature": "Excel批量导入",
+      "expected": "1、合法行导入成功，错误行不影响合法行。\n2、失败清单包含原始行号和原因。",
+      "recommended_users": "业务专员、管理员",
+      "test_role": "业务UAT",
+      "priority": "中",
+      "route": "/app/example",
+      "status": "待执行",
+      "comments": "导入弹窗与结果页分别保存。",
+      "actual_result": ""
+    }
+  ]
+}

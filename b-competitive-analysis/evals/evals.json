@@ -1,0 +1,80 @@
+{
+  "description": "b-competitive-analysis skill 测试用例（4 个真实场景）",
+  "testCases": [
+    {
+      "id": "ca-01",
+      "name": "已知目标公司与竞品（办公协同）",
+      "trigger": "分析一下飞书，和钉钉、企业微信对比",
+      "provided": {
+        "targetCompany": "飞书",
+        "competitors": ["钉钉", "企业微信"],
+        "industry": "办公协同",
+        "productType": "办公协同 SaaS",
+        "targetAudience": "全规模企业",
+        "focus": []
+      },
+      "expectations": [
+        "必填三项齐全，直接进入阶段 0 汇总一次确认",
+        "8 阶段全流程执行，共 4 次停顿",
+        "产出总报告 + 3 份产品独立报告",
+        "最终报告含行业分析 / 产品拆解 / 财务团队技术对比 / 总结建议 / 附录",
+        "所有关键数据标注【来源：URL】"
+      ]
+    },
+    {
+      "id": "ca-02",
+      "name": "只给行业（中国 MES 行业格局）",
+      "trigger": "分析一下中国 MES 行业的格局",
+      "provided": {
+        "targetCompany": null,
+        "competitors": null,
+        "industry": "MES（制造执行系统）",
+        "productType": null,
+        "targetAudience": null,
+        "focus": []
+      },
+      "expectations": [
+        "行业已给；产品类型 / 目标客群缺失 → agent 先搜索推断，向用户确认后填写",
+        "目标公司 / 竞品缺失 → 按竞品推荐机制给出 3-5 家候选清单",
+        "用户确认后才正式启动分析，绝不跳过确认直接编造分析对象",
+        "分析重心退化为'看清行业格局'"
+      ]
+    },
+    {
+      "id": "ca-03",
+      "name": "产品类型 + 目标客群（TMS 大企业）",
+      "trigger": "我要做 TMS，目标客户是大企业",
+      "provided": {
+        "targetCompany": null,
+        "competitors": null,
+        "industry": null,
+        "productType": "TMS（运输管理系统）",
+        "targetAudience": "大企业",
+        "focus": []
+      },
+      "expectations": [
+        "产品类型 / 目标客群已给；行业缺失 → agent 先搜索推断，向用户确认后填写",
+        "竞品推荐机制给出 3-5 家候选",
+        "用户确认后才启动"
+      ]
+    },
+    {
+      "id": "ca-04",
+      "name": "分析重点明确（AI 能力 / 出海）",
+      "trigger": "对比 A、B 两家公司的 AI 能力和出海策略",
+      "provided": {
+        "targetCompany": "A",
+        "competitors": ["B"],
+        "industry": null,
+        "productType": null,
+        "targetAudience": null,
+        "focus": ["AI 能力", "出海策略"]
+      },
+      "expectations": [
+        "行业 / 产品类型 / 目标客群由 agent 搜索推断后确认",
+        "分析重点聚焦 AI 能力与出海策略，报告中重点展开",
+        "8 阶段全流程执行"
+      ]
+    }
+  ]
+}
