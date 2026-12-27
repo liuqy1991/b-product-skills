@@ -85,7 +85,7 @@ description: "教程类章节学习教练：用最短路径让用户知道本章
 
 - 不只列章节标题；必须说明该章在生命周期中的位置和项目价值。
 - 把 Agent 类章节映射到传统阶段（需求、设计、原型/集成、测试、试点、运维等），再说明 AI 带来的新增风险。
-- 如果是当前课程（FDE 第二篇），先读 [references/course-value-map.md](references/course-value-map.md)，只取当前章那一行；用户要全课程地图时才展开整表。
+- 如果是当前课程，先读 [references/course-value-map.md](references/course-value-map.md)，只取当前章那一行；用户要全课程地图时才展开整表。
 - 价值地图是学习定位，不替代原文；具体规则仍以章节原文为准。
 
 ## 结果倒推
